@@ -13,6 +13,8 @@ const productSchema = new mongoose.Schema(
     stock: { type: Number, default: 0, min: [0, 'Stock cannot be negative'] },
     lowStockAt: { type: Number, default: 10, min: 0 },
     isActive: { type: Boolean, default: true },
+    ratingAvg: { type: Number, default: 0, min: 0, max: 5 },
+    ratingCount: { type: Number, default: 0, min: 0 },
   },
   { timestamps: true }
 );
