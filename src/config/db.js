@@ -1,4 +1,8 @@
+import dns from 'node:dns';
 import mongoose from 'mongoose';
+
+// Some ISPs/routers refuse the SRV lookup Atlas needs. Local development only.
+if (process.env.NODE_ENV !== 'production') dns.setServers(['8.8.8.8', '1.1.1.1']);
 
 const cache = global._gbMongo || (global._gbMongo = { conn: null, promise: null });
 

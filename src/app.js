@@ -4,6 +4,9 @@ import helmet from 'helmet';
 import morgan from 'morgan';
 import cookieParser from 'cookie-parser';
 import authRoutes from './routes/auth.routes.js';
+import uploadRoutes from './routes/upload.routes.js';
+import managerRoutes from './routes/manager.routes.js';
+import catalogRoutes from './routes/catalog.routes.js';
 import { notFound, errorHandler } from './middleware/error.js';
 
 const app = express();
@@ -20,6 +23,9 @@ app.get('/', (req, res) => res.json({ name: 'GreenBasket API', status: 'ok' }));
 app.get('/api/health', (req, res) => res.json({ status: 'ok', time: new Date().toISOString() }));
 
 app.use('/api/auth', authRoutes);
+app.use('/api/upload', uploadRoutes);
+app.use('/api/manager', managerRoutes);
+app.use('/api', catalogRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
