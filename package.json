@@ -9,7 +9,8 @@
     "start": "node index.js",
     "seed": "node src/seed/seed.js",
     "seed:demo": "node src/seed/demo.js",
-    "seed:customers": "node src/seed/customers.js"
+    "seed:customers": "node src/seed/customers.js",
+    "seed:orders": "node src/seed/orders.js"
   },
   "keywords": [],
   "author": "",
