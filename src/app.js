@@ -5,8 +5,12 @@ import morgan from 'morgan';
 import cookieParser from 'cookie-parser';
 import authRoutes from './routes/auth.routes.js';
 import uploadRoutes from './routes/upload.routes.js';
+import managerOrderRoutes from './routes/managerOrder.routes.js';
 import managerRoutes from './routes/manager.routes.js';
 import catalogRoutes from './routes/catalog.routes.js';
+import cartRoutes from './routes/cart.routes.js';
+import orderRoutes from './routes/order.routes.js';
+import paymentRoutes from './routes/payment.routes.js';
 import { notFound, errorHandler } from './middleware/error.js';
 
 const app = express();
@@ -24,7 +28,11 @@ app.get('/api/health', (req, res) => res.json({ status: 'ok', time: new Date().t
 
 app.use('/api/auth', authRoutes);
 app.use('/api/upload', uploadRoutes);
+app.use('/api/manager/orders', managerOrderRoutes);
 app.use('/api/manager', managerRoutes);
+app.use('/api/cart', cartRoutes);
+app.use('/api/orders', orderRoutes);
+app.use('/api/payments', paymentRoutes);
 app.use('/api', catalogRoutes);
 
 app.use(notFound);
